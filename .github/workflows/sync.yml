@@ -1,0 +1,21 @@
+name: sync SKILL.md from somaro.ai
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -I scripts/sync.py
+      - name: commit if changed
+        run: |
+          if git diff --quiet; then echo "unchanged"; exit 0; fi
+          v=$(sed -n 's/^Version \([0-9a-z-]*\) of this page.*/\1/p' skills/somaro/SKILL.md | head -1)
+          git config user.name "somaro-skill sync"
+          git config user.email "hello@somaro.ai"
+          git commit -am "SKILL.md: somaro.ai's skill.md version $v"
+          git push
