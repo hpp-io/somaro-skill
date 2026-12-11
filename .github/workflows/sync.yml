@@ -155,7 +155,7 @@ jobs:
 
           write("somaro", text)
           write("somaro-plus", plus)
-PY
+          PY
       - name: commit if changed
         run: |
           if git diff --quiet; then echo "unchanged"; exit 0; fi
