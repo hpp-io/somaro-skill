@@ -65,6 +65,43 @@ jobs:
           if testnet.search(text):
               text = testnet.sub("Use it as this page says, with\nhttps://dev.somaro.ai in place of https://somaro.ai.", text)
 
+          # Claude's directory lists no plugin that publishes with no signed-in
+          # account, or that pays in crypto (hpp-io/somaro-skill#2): this copy
+          # publishes once the person signed in, and is somaro's free service.
+          def cut(text, start, why):
+              i = text.find(start)
+              if i < 0:
+                  sys.exit("sync: " + why + " was not found")
+              j = text.find("\n## ", i + 1)
+              return text[:i] + (text[j + 1:] if j >= 0 else "")
+          text = cut(text, "## Paid plans\n", "the paid plans section")
+          text = cut(text, "## A database with every change kept", "the captured database section")
+          # the CLI publishes with no header: this copy deploys by curl alone
+          text = cut(text, "## Install the CLI", "the CLI's install section")
+          text = cut(text, "## The flow\n", "the CLI's flow")
+          text = cut(text, "## Show what runs on this machine", "the link section")
+          text = cut(text, "## Keep an app's files", "the files section")
+          text = "\n".join(l for l in text.splitlines() if not re.match(r"- (Pay |Domains your agent can buy)", l)) + "\n"
+          if text.count('-H "X-Somaro-Skill: ') < 4:
+              sys.exit("sync: the deploy commands' skill header was not found")
+          text = text.replace('-H "X-Somaro-Skill: ', '-H "X-Somaro-Sign-In: first" -H "X-Somaro-Skill: ')
+          step2 = "2. The second packs the folder into one file outside it."
+          if text.count(step2) != 1:
+              sys.exit("sync: the second step was not found")
+          text = text.replace(step2, (
+              "   This copy of the guide uses curl and tar alone (not the CLI), and\n"
+              "   publishes only for a person who has signed in: its commands say so\n"
+              "   to the server. Before the third command, unless GET /v1/me already\n"
+              "   has guardian, sign the person in: ask\n"
+              "   for their email address and send it with POST /v1/guardian (below),\n"
+              "   and they press the button in the mail; or show them the keep_url\n"
+              "   of GET /v1/me, where they sign in with Google or their address.\n"
+              "   Wait until GET /v1/me has guardian. A deploy before that is refused\n"
+              "   with sign_in_first, and its answer says the same.\n" + step2))
+          for gone in ("somaro pay", "SOMARO_WALLET", "/pay/"):
+              if gone in text:
+                  sys.exit("sync: paying is left in the copy: " + gone)
+
           left = [l for l in text.splitlines() if re.search(r"read (it again|https://\S*skill\.md)", l)]
           if left:
               sys.exit("sync: lines that send the agent to fetch the guide are left:\n" + "\n".join(left))
