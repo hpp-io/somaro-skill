@@ -68,15 +68,18 @@ jobs:
           # Claude's directory lists no plugin that publishes with no signed-in
           # account, or that pays in crypto (hpp-io/somaro-skill#2): this copy
           # publishes once the person signed in, and is somaro's free service.
+          # a section a host gives only where it has the feature may be absent
           def cut(text, start, why):
               i = text.find(start)
               if i < 0:
-                  sys.exit("sync: " + why + " was not found")
+                  return text
               j = text.find("\n## ", i + 1)
               return text[:i] + (text[j + 1:] if j >= 0 else "")
           i = text.find("## Paid plans\n")
           if i < 0:
-              sys.exit("sync: the paid plans section was not found")
+              i = text.find("## Sign-in for an app's visitors")
+          if i < 0:
+              sys.exit("sync: no place for the Plans section was found")
           text = cut(text, "## Paid plans\n", "the paid plans section")
           text = text[:i] + (
               "## Plans\n\n"
