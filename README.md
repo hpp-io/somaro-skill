@@ -24,6 +24,11 @@ In Claude Code:
     claude plugin marketplace add hpp-io/somaro-skill
     claude plugin install somaro@somaro
 
+In the Codex CLI:
+
+    codex plugin marketplace add hpp-io/somaro-skill
+    codex plugin add somaro@somaro
+
 Or with nothing installed, paste this line to your agent in the app's folder:
 
     read https://somaro.ai/skill.md and put this app up
@@ -80,6 +85,11 @@ Claude Code에서는 이렇게 해요.
 
     claude plugin marketplace add hpp-io/somaro-skill
     claude plugin install somaro@somaro
+
+Codex CLI에서는 이렇게 해요.
+
+    codex plugin marketplace add hpp-io/somaro-skill
+    codex plugin add somaro@somaro
 
 아무것도 설치하지 않으려면, 앱 폴더에서 에이전트에게 이 한 줄을 붙여 넣으세요.
 

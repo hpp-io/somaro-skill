@@ -20,7 +20,7 @@ import urllib.request
 SRC = sys.argv[1] if len(sys.argv) > 1 else "https://somaro.ai/skill.md"
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 OUT = ROOT / "skills" / "somaro" / "SKILL.md"
-MANIFESTS = [ROOT / "plugin.json", ROOT / ".claude-plugin" / "plugin.json"]
+MANIFESTS = [ROOT / "plugin.json", ROOT / ".claude-plugin" / "plugin.json", ROOT / ".antigravity-plugin" / "plugin.json"]
 
 if SRC.startswith("https://"):
     req = urllib.request.Request(SRC, headers={"User-Agent": "somaro-skill-sync", "Accept": "text/markdown"})

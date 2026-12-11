@@ -3,9 +3,33 @@
   "name": "somaro",
   "version": "0.1.0",
   "description": "Put a small web app up on somaro so it keeps running at a public address. No sign-up and no card.",
-  "author": { "name": "somaro team", "email": "hello@somaro.ai", "url": "https://somaro.ai" },
+  "author": {
+    "name": "somaro team",
+    "email": "hello@somaro.ai",
+    "url": "https://somaro.ai"
+  },
   "homepage": "https://somaro.ai",
   "repository": "https://github.com/hpp-io/somaro-skill",
   "license": "MIT",
-  "keywords": ["deploy", "hosting", "web-app", "sqlite", "static-site"]
+  "keywords": [
+    "deploy",
+    "hosting",
+    "web-app",
+    "sqlite",
+    "static-site"
+  ],
+  "extensions": {
+    "com.openai": {
+      "requires_local_executor": true,
+      "interface": {
+        "displayName": "somaro",
+        "shortDescription": "Put a small web app online",
+        "longDescription": "Your agent uploads an app's folder to somaro and gives you a public address. Static sites, and apps with a server in Node, Python, Go or a Dockerfile; SQLite data is kept and backed up. No sign-up and no card: a key file under ~/.somaro is the account. Apps are kept 24 hours until you verify an email. Needs a shell with curl and tar, so it runs in the desktop app.",
+        "developerName": "somaro team",
+        "category": "Developer Tools",
+        "logo": "./icon.png",
+        "composerIcon": "./icon.png"
+      }
+    }
+  }
 }

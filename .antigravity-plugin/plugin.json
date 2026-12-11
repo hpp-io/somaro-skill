@@ -1,0 +1,27 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "somaro",
+  "displayName": "somaro",
+  "version": "0.1.0",
+  "description": "Put a small web app up on somaro so it keeps running at a public address. No sign-up and no card.",
+  "logo": "icon.png",
+  "suggestedPrompts": [
+    "Put this app up on somaro and give me its address",
+    "Update my somaro app with the changes in this folder"
+  ],
+  "author": {
+    "name": "somaro team",
+    "url": "https://somaro.ai"
+  },
+  "homepage": "https://somaro.ai",
+  "repository": "https://github.com/hpp-io/somaro-skill",
+  "license": "MIT",
+  "keywords": [
+    "somaro",
+    "deploy",
+    "hosting",
+    "web-app",
+    "sqlite",
+    "static-site"
+  ]
+}
