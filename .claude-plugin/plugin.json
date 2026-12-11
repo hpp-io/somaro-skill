@@ -1,7 +1,6 @@
 {
   "name": "somaro",
   "version": "0.1.1",
-  "icon": "./.claude-plugin/icon.png",
   "description": "Put a small web app up on somaro so it keeps running at a public address. No sign-up and no card.",
   "author": {
     "name": "somaro team",
