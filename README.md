@@ -10,7 +10,7 @@ An agent skill that puts a small web app on the internet with [somaro](https://s
 - **Visitor sign-in.** Visitors can sign in with Google, with nothing for you to register.
 - **Sleep and wake.** An app with no visitors sleeps, and wakes on the next visit.
 
-Because you sign in before the first deploy, your apps have no date: they stay until you or your agent removes them.
+Because you sign in before the first deploy, your apps are not removed after a day, as apps without a sign-in are. You or your agent can remove one at any time.
 
 ## Install
 
@@ -64,13 +64,13 @@ somaro is run by Blocko Inc. and the HPP team.
 
 Claude Code나 Codex로 만든 작은 웹앱을 [somaro](https://somaro.ai/?lang=ko&utm_source=github)에 올려 주는 에이전트 스킬이에요. 에이전트가 앱 폴더를 올리고, `https://guestbook.somaro.dev`처럼 누구나 열 수 있는 주소를 알려 드려요.
 
-- **로그인 한 번, 카드 없음.** 처음 올리기 전에 Google이나 이메일로 한 번 로그인합니다. 이 로그인이 있어야 올린 앱을 계속 둘 수 있고, 새로 만들 비밀번호는 없습니다.
+- **로그인 한 번, 카드 없음.** 처음 올리기 전에 Google이나 이메일로 한 번 로그인해요. 이 로그인이 있어야 올린 앱을 계속 둘 수 있고, 새로 만들 비밀번호는 없어요.
 - **파일만 있는 사이트와 서버가 있는 앱.** HTML, CSS, 이미지, 또는 Node, Python, Go, Dockerfile을 올릴 수 있어요.
 - **데이터가 남아요.** 서버가 있는 앱이 `/workspace`에 저장한 것은 SQLite까지 그대로 남고, 한 시간마다 서버 밖에 백업돼요.
 - **방문자 로그인.** 따로 등록할 것 없이 방문자가 Google로 로그인할 수 있어요.
 - **절전과 다시 시작.** 방문이 없는 앱은 쉬고 있다가, 누가 주소를 열면 다시 시작해요.
 
-처음 올리기 전에 로그인하니, 올린 앱에는 기한이 없어요. 내가 또는 에이전트가 지울 때까지 남아요.
+처음 올리기 전에 로그인하니, 로그인하지 않은 앱처럼 하루 뒤에 지워지지 않아요. 앱은 언제든 나나 에이전트가 지울 수 있어요.
 
 ### 설치
 
