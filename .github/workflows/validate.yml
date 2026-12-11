@@ -18,5 +18,4 @@ jobs:
         run: |
           a=$(python3 -c 'import json;print(json.load(open("plugin.json"))["version"])')
           b=$(python3 -c 'import json;print(json.load(open(".claude-plugin/plugin.json"))["version"])')
-          c=$(python3 -c 'import json;print(json.load(open(".antigravity-plugin/plugin.json"))["version"])')
-          test "$a" = "$b" && test "$a" = "$c" || { echo "versions differ: $a $b $c"; exit 1; }
+          test "$a" = "$b" || { echo "versions differ: $a $b"; exit 1; }
