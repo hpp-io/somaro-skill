@@ -33,9 +33,7 @@ jobs:
 
           SRC = sys.argv[1] if len(sys.argv) > 1 else "https://somaro.ai/skill.md"
           ROOT = pathlib.Path.cwd()  # the checkout
-          OUT = ROOT / "plugins" / "somaro" / "skills" / "somaro" / "SKILL.md"
-          MANIFESTS = [ROOT / "plugins" / "somaro" / "plugin.json", ROOT / "plugins" / "somaro" / ".claude-plugin" / "plugin.json"]
-
+                    
           if SRC.startswith("https://"):
               req = urllib.request.Request(SRC, headers={"User-Agent": "somaro-skill-sync", "Accept": "text/markdown"})
               text = urllib.request.urlopen(req, timeout=60).read().decode("utf-8")
@@ -67,6 +65,12 @@ jobs:
           testnet = re.compile(r"Its own\s+https://dev\.somaro\.ai/skill\.md says how\.")
           if testnet.search(text):
               text = testnet.sub("Use it as this page says, with\nhttps://dev.somaro.ai in place of https://somaro.ai.", text)
+
+          # somaro plus: the guide whole, for our own marketplace (no directory)
+          plus = text.replace(
+              "This copy works by curl alone, with no\n"
+              "somaro CLI: where it names a `somaro` command, use the API call it\n"
+              "gives beside it (GET /v1/apps/<name> for an app's state and address).\n", "")
 
           # Claude's directory lists no plugin that publishes with no signed-in
           # account, or that pays in crypto (hpp-io/somaro-skill#2): this copy
@@ -120,36 +124,43 @@ jobs:
               if gone in text:
                   sys.exit("sync: paying is left in the copy: " + gone)
 
-          left = [l for l in text.splitlines() if re.search(r"read (it again|https://\S*skill\.md)", l)]
+          left = [l for l in (text + plus).splitlines() if re.search(r"read (it again|https://\S*skill\.md)", l)]
           if left:
               sys.exit("sync: lines that send the agent to fetch the guide are left:\n" + "\n".join(left))
 
-          OUT.parent.mkdir(parents=True, exist_ok=True)
-          old = OUT.read_text(encoding="utf-8") if OUT.exists() else ""
-          if old != text:
-              OUT.write_text(text, encoding="utf-8")
-              print("SKILL.md: version", m["v"], "written")
+          def write(plugin, body):
+              out = ROOT / "plugins" / plugin / "skills" / "somaro" / "SKILL.md"
+              manifests = [ROOT / "plugins" / plugin / "plugin.json", ROOT / "plugins" / plugin / ".claude-plugin" / "plugin.json"]
+              out.parent.mkdir(parents=True, exist_ok=True)
+              old = out.read_text(encoding="utf-8") if out.exists() else ""
+              if old == body:
+                  print(plugin + ": SKILL.md version", m["v"], "unchanged")
+                  return
+              out.write_text(body, encoding="utf-8")
+              print(plugin + ": SKILL.md version", m["v"], "written")
               ver = re.compile(r'("version":\s*")(\d+)\.(\d+)\.(\d+)(")')
               seen = set()
-              for f in MANIFESTS:
+              for f in manifests:
                   if not f.exists():
                       continue
-                  body = f.read_text(encoding="utf-8")
-                  if len(ver.findall(body)) != 1:
+                  b = f.read_text(encoding="utf-8")
+                  if len(ver.findall(b)) != 1:
                       sys.exit("sync: " + str(f) + " has no one version to raise")
-                  body = ver.sub(lambda v: v[1] + v[2] + "." + v[3] + "." + str(int(v[4]) + 1) + v[5], body)
-                  f.write_text(body, encoding="utf-8")
-                  seen.add(ver.search(body).group(0))
-                  print(f.relative_to(ROOT), "raised to", ver.search(body).group(0))
+                  b = ver.sub(lambda v: v[1] + v[2] + "." + v[3] + "." + str(int(v[4]) + 1) + v[5], b)
+                  f.write_text(b, encoding="utf-8")
+                  seen.add(ver.search(b).group(0))
+                  print(f.relative_to(ROOT), "raised to", ver.search(b).group(0))
               if len(seen) > 1:
                   sys.exit("sync: the manifests' versions differ")
-          else:
-              print("SKILL.md: version", m["v"], "unchanged")
-          PY
+
+          write("somaro", text)
+          write("somaro-plus", plus)
+PY
       - name: commit if changed
         run: |
           if git diff --quiet; then echo "unchanged"; exit 0; fi
           v=$(sed -n 's/^Version \([0-9a-z-]*\) of this page.*/\1/p' plugins/somaro/skills/somaro/SKILL.md | head -1)
+          git add plugins
           git config user.name "somaro-skill sync"
           git config user.email "hello@somaro.ai"
           git commit -am "SKILL.md: somaro.ai's skill.md version $v"

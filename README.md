@@ -23,6 +23,10 @@ In Claude Code:
     claude plugin marketplace add hpp-io/somaro-skill
     claude plugin install somaro@somaro
 
+That is **somaro free**, the plugin in Claude's directory: you sign in once before the first deploy, and it pays for nothing. **somaro plus** is the whole guide, with no sign-up, the somaro CLI, links, files and plans:
+
+    claude plugin install somaro-plus@somaro
+
 In the Codex CLI:
 
     codex plugin marketplace add hpp-io/somaro-skill
@@ -82,6 +86,10 @@ Claude Code에서는 이렇게 해요.
 
     claude plugin marketplace add hpp-io/somaro-skill
     claude plugin install somaro@somaro
+
+이건 Claude 디렉터리에 있는 **somaro free**예요. 처음 올리기 전에 한 번 로그인하고, 결제 기능은 없어요. 가입 없이 쓰고 somaro CLI, 링크, 파일, 플랜까지 다 들어 있는 **somaro plus**는 이렇게 설치해요.
+
+    claude plugin install somaro-plus@somaro
 
 Codex CLI에서는 이렇게 해요.
 

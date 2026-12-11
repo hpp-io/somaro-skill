@@ -3,6 +3,7 @@
   "description": "The somaro skill: your coding agent puts a small web app up at a public address.",
   "owner": { "name": "somaro team", "email": "hello@somaro.ai" },
   "plugins": [
-    { "name": "somaro", "source": "./plugins/somaro", "description": "Put a small web app up on somaro so it keeps running at a public address. No sign-up and no card." }
+    { "name": "somaro", "source": "./plugins/somaro", "description": "somaro free: sign in once, and your agent publishes a website or small web app. No card." },
+    { "name": "somaro-plus", "source": "./plugins/somaro-plus", "description": "The whole somaro guide: no sign-up, curl or the CLI, links, files and plans." }
   ]
 }
