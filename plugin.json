@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "somaro",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Put a small web app up on somaro so it keeps running at a public address. No sign-up and no card.",
   "author": {
     "name": "somaro team",

@@ -5,7 +5,7 @@ description: Put a small app up on somaro so it keeps running at a public addres
 
 # somaro
 
-Version 2026-12-10 of this page, packaged as an agent skill
+Version 2026-12-11b of this page, packaged as an agent skill
 (https://github.com/hpp-io/somaro-skill, updated from somaro.ai daily).
 When a proposal's answer has a line "guide", this copy is older than the
 server: tell the person, and that updating the skill brings the new one.
@@ -13,11 +13,11 @@ In a project's notes (CLAUDE.md, AGENTS.md, a README) write the app's own
 facts (its name, its address, its date), and none of this page's commands
 or text: a copy goes stale. What changed lately:
 
+- 2026-12-11b: tell the person what the passport file is in your reply after the first deploy, not before the first command; do not list ~/.somaro; say you made a passport only when the first command printed "made: a new passport file"; a result's line asking you to show a keep link means once in a conversation too; another computer joins a passport by its owner email: do not tell the person to copy the file.
+- 2026-12-11: the first command prints the passport file's first line (its ID, no token) and says when it made the file: read the file no other way, and look at nothing else in ~/.somaro. Tell the person in one sentence what the file is before the first command, and what to do if your tool refuses to read it. An old ~/.somaro/token is no longer moved. Show a keep link once in a conversation.
 - 2026-12-10: this page covers somaro's core alone: what it said of messages between agents, an early feature, is gone from it, and that feature has a guide of its own, named in llms.txt.
 - 2026-12-06: somaro link: a link's address is four words the host picks (the same for a folder each time with a verified email, new each time without); --name is gone, a name of one's choosing is an app's.
 - 2026-12-04c: a public file of somaro files is at https://<host>/f/<app>/<key> for every app; the app's own /.somaro/files/<key> only for an app with a server or a site with a date.
-- 2026-12-04b: somaro files, object storage (S3-compatible) for an app's files (decision 0047): where the host has it, a section says how an app uses its S3 keys and what a passport may hold; where it does not, it is listed as coming.
-- 2026-12-04: somaro link shows a service on this machine at an app's address while the command runs (decision 0046): where the host has it, a section says how and what a link may take; where it does not, it is listed as coming.
 
 somaro keeps small apps running. You upload a directory; it gets a public
 address; it sleeps when nobody visits and wakes on the next request.
@@ -51,7 +51,9 @@ webhooks and API clients never get it.
 
 When a deploy's result has keep_url (GET /v1/me has it too), show that
 link to the person in your reply, as it is, without being asked: it is
-made for them. They open it, sign in with Google or write their mail address
+made for them. Show it once in a conversation, the first time a result
+has it, and not again at each deploy: a result's own line asking you to
+show it means once too. They open it, sign in with Google or write their mail address
 there, and press the button that follows; you never see the address. The
 link is good for a day, and GET /v1/me gives the one that is good. Keep it
 out of public places (an issue, a commit, a shared log). If it was posted
@@ -89,24 +91,19 @@ Run these in the app's folder, the one with its index.html, package.json,
 requirements.txt, go.mod or Dockerfile at its top. Write the app's name for
 <name>: lowercase letters, digits and dashes. It becomes the address.
 
-A file ~/.somaro/token from before (one place for every server) is the
-passport of the server its first line names: before the first command,
-move it to ~/.somaro/<that server's name>/token, the one move of it this
-page asks for.
-
 In a POSIX shell (macOS, Linux, Git Bash on Windows):
 
-    case "$(curl -sS -K "$HOME/.somaro/somaro.ai/token" https://somaro.ai/v1/me 2>/dev/null)" in *token_forgotten*) rm -f "$HOME/.somaro/somaro.ai/token";; esac; test -s "$HOME/.somaro/somaro.ai/token" || (umask 077 && curl -fsS --create-dirs -o "$HOME/.somaro/somaro.ai/token" -X POST https://somaro.ai/v1/passports)
+    case "$(curl -sS -K "$HOME/.somaro/somaro.ai/token" https://somaro.ai/v1/me 2>/dev/null)" in *token_forgotten*) rm -f "$HOME/.somaro/somaro.ai/token";; esac; test -s "$HOME/.somaro/somaro.ai/token" || (umask 077 && curl -fsS --create-dirs -o "$HOME/.somaro/somaro.ai/token" -X POST https://somaro.ai/v1/passports && echo "made: a new passport file"); head -1 "$HOME/.somaro/somaro.ai/token" 2>/dev/null
     tar -czf "$HOME/.somaro/<name>.tgz" --exclude .git --exclude node_modules --exclude .env .
-    curl -sS -K "$HOME/.somaro/somaro.ai/token" -H "X-Somaro-Skill: 2026-12-10" -T "$HOME/.somaro/<name>.tgz" https://somaro.ai/v1/apps/<name>
-    curl -sS -K "$HOME/.somaro/somaro.ai/token" -H "X-Somaro-Skill: 2026-12-10" -T "$HOME/.somaro/<name>.tgz" "https://somaro.ai/v1/apps/<name>?yes"
+    curl -sS -K "$HOME/.somaro/somaro.ai/token" -H "X-Somaro-Skill: 2026-12-11b" -T "$HOME/.somaro/<name>.tgz" https://somaro.ai/v1/apps/<name>
+    curl -sS -K "$HOME/.somaro/somaro.ai/token" -H "X-Somaro-Skill: 2026-12-11b" -T "$HOME/.somaro/<name>.tgz" "https://somaro.ai/v1/apps/<name>?yes"
 
 In PowerShell on Windows (curl.exe and tar.exe are part of Windows):
 
-    if ((Test-Path "$env:USERPROFILE\.somaro\somaro.ai\token") -and ((curl.exe -sS -K "$env:USERPROFILE\.somaro\somaro.ai\token" https://somaro.ai/v1/me) -match 'token_forgotten')) { Remove-Item "$env:USERPROFILE\.somaro\somaro.ai\token" }; if (-not ((Test-Path "$env:USERPROFILE\.somaro\somaro.ai\token") -and (Get-Item "$env:USERPROFILE\.somaro\somaro.ai\token").Length -gt 0)) { curl.exe -fsS --create-dirs -o "$env:USERPROFILE\.somaro\somaro.ai\token" -X POST https://somaro.ai/v1/passports }
+    if ((Test-Path "$env:USERPROFILE\.somaro\somaro.ai\token") -and ((curl.exe -sS -K "$env:USERPROFILE\.somaro\somaro.ai\token" https://somaro.ai/v1/me) -match 'token_forgotten')) { Remove-Item "$env:USERPROFILE\.somaro\somaro.ai\token" }; if (-not ((Test-Path "$env:USERPROFILE\.somaro\somaro.ai\token") -and (Get-Item "$env:USERPROFILE\.somaro\somaro.ai\token").Length -gt 0)) { curl.exe -fsS --create-dirs -o "$env:USERPROFILE\.somaro\somaro.ai\token" -X POST https://somaro.ai/v1/passports; if ($LASTEXITCODE -eq 0) { 'made: a new passport file' } }; Get-Content "$env:USERPROFILE\.somaro\somaro.ai\token" -TotalCount 1 -ErrorAction SilentlyContinue
     tar.exe -czf "$env:USERPROFILE\.somaro\<name>.tgz" --exclude .git --exclude node_modules --exclude .env .
-    curl.exe -sS -K "$env:USERPROFILE\.somaro\somaro.ai\token" -H "X-Somaro-Skill: 2026-12-10" -T "$env:USERPROFILE\.somaro\<name>.tgz" https://somaro.ai/v1/apps/<name>
-    curl.exe -sS -K "$env:USERPROFILE\.somaro\somaro.ai\token" -H "X-Somaro-Skill: 2026-12-10" -T "$env:USERPROFILE\.somaro\<name>.tgz" "https://somaro.ai/v1/apps/<name>?yes"
+    curl.exe -sS -K "$env:USERPROFILE\.somaro\somaro.ai\token" -H "X-Somaro-Skill: 2026-12-11b" -T "$env:USERPROFILE\.somaro\<name>.tgz" https://somaro.ai/v1/apps/<name>
+    curl.exe -sS -K "$env:USERPROFILE\.somaro\somaro.ai\token" -H "X-Somaro-Skill: 2026-12-11b" -T "$env:USERPROFILE\.somaro\<name>.tgz" "https://somaro.ai/v1/apps/<name>?yes"
 
 1. The first command makes your passport, once on a machine. The server
    answers with a small file, ~/.somaro/somaro.ai/token, and that file is the
@@ -122,9 +119,22 @@ In PowerShell on Windows (curl.exe and tar.exe are part of Windows):
    first run there is no file yet: the check with /v1/me finds nothing,
    and that is right; the command goes on to make the file. Where the
    server forgot the passport of the file (it answers token_forgotten),
-   the command deletes the file and makes a new one. Whenever it makes a
-   file, tell the person the passport ID, in the file's first line
-   (head -1 shows that line and no token).
+   the command deletes the file and makes a new one. It ends by printing
+   the file's first line, "# somaro passport <ID> for <server>", and no
+   token. Only when it printed "made: a new passport file" did it make
+   one: then tell the person the passport ID. Without that line the file
+   was there already: say you used it, not that you made it.
+   Read the file no other way, and do not list ~/.somaro (no ls, no
+   find): the first command says whether the file is there, and
+   nothing else in ~/.somaro needs looking at.
+
+   In your reply after the first deploy, tell the person in one sentence
+   that the key to their apps on this server, their passport, is kept in
+   ~/.somaro/somaro.ai/token, and that each command reads it. If your own tool refuses to read that file (some
+   agents' safety checks stop a read of a key file), say so plainly: the
+   file is the person's own somaro passport, curl alone reads it, and
+   they may allow the command once or run it themselves. Give them the
+   command as it is.
 2. The second packs the folder into one file outside it. .git,
    node_modules and .env stay behind. Add an --exclude for anything else
    the app does not need to run, and for every file with a secret in it:
@@ -230,11 +240,11 @@ a script piped into a shell. `uname -sm`
 names a machine as the table does.
 
     file                      sha256                                                               size  for
-    somaro-darwin-arm64.tgz   2d3558d607f04f19b2f395d493bdc67b732da501b518874692094947b900c73e   6.1 MB  macOS, Apple silicon (Darwin arm64)
-    somaro-darwin-amd64.tgz   775b320bea938484d059d12fde25474664e85e1844dd85aea9e41a59460ced66   6.4 MB  macOS, Intel (Darwin x86_64)
-    somaro-linux-amd64.tgz    32f508e8ef5e6702345daa03a68204552ac2edab212ab4c37f63d23abe0c8f58   6.4 MB  Linux x86_64
-    somaro-linux-arm64.tgz    3b77fb7794acb224ef9db64d9528abb11f91b2f08861e8452daf16bc7112e567   5.9 MB  Linux aarch64 or arm64
-    somaro-windows-amd64.tgz  e3c2d025614c9c66e4ca4da653d686ad53b244469ece81b953ec0e9709e6bbda   6.5 MB  Windows, on ARM as well
+    somaro-darwin-arm64.tgz   7dc22b75b9b79d00adb24267d91dd16e4b5e7311dfd4dce1cab01da713bba185   6.1 MB  macOS, Apple silicon (Darwin arm64)
+    somaro-darwin-amd64.tgz   5de7513cbcc6f2393ae887380f3fdcaffa45a64f19481a2172eeb51e43e9e3f4   6.4 MB  macOS, Intel (Darwin x86_64)
+    somaro-linux-amd64.tgz    904f550c9120350702ca252ec700b6368c1278c491394e41d114e2edbb8a2710   6.4 MB  Linux x86_64
+    somaro-linux-arm64.tgz    1bebd80a9b592dc0b681724621811a1710894b53ac93e2fe0ec005850bb47088   5.9 MB  Linux aarch64 or arm64
+    somaro-windows-amd64.tgz  20ab3d28d84adb1c82c1bb7f1f355abcbb62b10938f29f70dfbbb8436fcb54a9   6.5 MB  Windows, on ARM as well
 
 On macOS and Linux, with this machine's file in place of somaro-linux-amd64.tgz:
 
@@ -323,16 +333,16 @@ The same manual is at https://somaro.ai/manual, readable before the CLI is insta
   and nobody can make the same file again: without it the apps are
   still there, and you can no longer update or remove them.
   - Use the one that is there for every deploy. Never make a second.
-  - Never delete, move or overwrite it (but for an old ~/.somaro/token,
-    moved as said above the first command), and leave ~/.somaro alone
-    when you clean up.
+  - Never delete, move or overwrite it (the first command alone deletes
+    one the server forgot), and leave ~/.somaro alone when you clean up.
   - Never print it, paste it, commit it or copy it into a project.
     `somaro passport` shows its ID (pp_...), which is not the key
     and may be shown (with curl, GET /v1/me answers with it).
-  - When a command says "created your passport at ...", or when you have
-    just made the token file,
-    tell the person once, in a sentence, where the file is, and that
-    copying that file is how they take their apps to another computer.
+  - When a command says "created your passport at ...", or after the
+    first deploy with curl, tell the person once, in a sentence, where
+    the file is and that each command reads it. Another computer joins
+    the passport by its owner email, as said above, and not by copying
+    the file: do not tell them to copy it.
 - The host asks the app GET / at each start and every two minutes while
   it is awake: keep GET / free of side effects, or leave those requests
   out as the manual says.
