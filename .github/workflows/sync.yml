@@ -76,10 +76,11 @@ jobs:
               j = text.find("\n## ", i + 1)
               return text[:i] + (text[j + 1:] if j >= 0 else "")
           i = text.find("## Paid plans\n")
+          for at in ("## Sign-in for an app's visitors", "## Not here yet"):
+              if i < 0:
+                  i = text.find(at)
           if i < 0:
-              i = text.find("## Sign-in for an app's visitors")
-          if i < 0:
-              sys.exit("sync: no place for the Plans section was found")
+              i = len(text)
           text = cut(text, "## Paid plans\n", "the paid plans section")
           text = text[:i] + (
               "## Plans\n\n"
@@ -93,6 +94,7 @@ jobs:
           text = cut(text, "## The flow\n", "the CLI's flow")
           text = cut(text, "## Show what runs on this machine", "the link section")
           text = cut(text, "## Keep an app's files", "the files section")
+          text = cut(text, "## A domain bought through this host", "the domain sale section")
           text = "\n".join(l for l in text.splitlines() if not re.match(r"- (Pay |Domains your agent can buy)", l)) + "\n"
           if text.count('-H "X-Somaro-Skill: ') < 4:
               sys.exit("sync: the deploy commands' skill header was not found")
