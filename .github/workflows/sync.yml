@@ -58,7 +58,10 @@ jobs:
               "server: tell the person, and that updating the skill brings the new one.\n"
               "In a project's notes (CLAUDE.md, AGENTS.md, a README) write the app's own\n"
               "facts (its name, its address, its date), and none of this page's commands\n"
-              "or text: a copy goes stale. What changed lately:"
+              "or text: a copy goes stale. This copy works by curl alone, with no\n"
+              "somaro CLI: where it names a `somaro` command, use the API call it\n"
+              "gives beside it (GET /v1/apps/<name> for an app's state and address).\n"
+              "What changed lately:"
           ) + text[m.end():]
 
           testnet = re.compile(r"Its own\s+https://dev\.somaro\.ai/skill\.md says how\.")
