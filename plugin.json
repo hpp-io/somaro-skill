@@ -27,8 +27,8 @@
         "longDescription": "Your agent uploads an app's folder to somaro and gives you a public address. Static sites, and apps with a server in Node, Python, Go or a Dockerfile; SQLite data is kept and backed up. No sign-up and no card: a key file under ~/.somaro is the account. Apps are kept 24 hours until you verify an email. Needs a shell with curl and tar, so it runs in the desktop app.",
         "developerName": "somaro team",
         "category": "Developer Tools",
-        "logo": "./icon.png",
-        "composerIcon": "./icon.png"
+        "logo": "./.claude-plugin/icon.png",
+        "composerIcon": "./.claude-plugin/icon.png"
       }
     }
   }

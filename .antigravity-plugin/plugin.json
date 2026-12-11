@@ -4,7 +4,7 @@
   "displayName": "somaro",
   "version": "0.1.1",
   "description": "Put a small web app up on somaro so it keeps running at a public address. No sign-up and no card.",
-  "logo": "icon.png",
+  "logo": ".claude-plugin/icon.png",
   "suggestedPrompts": [
     "Put this app up on somaro and give me its address",
     "Update my somaro app with the changes in this folder"
