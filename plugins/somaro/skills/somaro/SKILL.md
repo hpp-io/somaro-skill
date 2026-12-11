@@ -5,7 +5,7 @@ description: Put a small app up on somaro so it keeps running at a public addres
 
 # somaro
 
-Version 2026-12-11b of this page, packaged as an agent skill
+Version 2026-12-11c of this page, packaged as an agent skill
 (https://github.com/hpp-io/somaro-skill, updated from somaro.ai daily).
 When a proposal's answer has a line "guide", this copy is older than the
 server: tell the person, and that updating the skill brings the new one.
@@ -13,11 +13,11 @@ In a project's notes (CLAUDE.md, AGENTS.md, a README) write the app's own
 facts (its name, its address, its date), and none of this page's commands
 or text: a copy goes stale. What changed lately:
 
+- 2026-12-11c: where the home folder does not outlast the conversation (a chat in claude.ai), say that the key goes with it and that verifying the owner email keeps the app and lets a later conversation join the passport; if the network refuses the app's address, check it with GET /v1/apps/<name> and say so.
 - 2026-12-11b: tell the person what the passport file is in your reply after the first deploy, not before the first command; do not list ~/.somaro; say you made a passport only when the first command printed "made: a new passport file"; a result's line asking you to show a keep link means once in a conversation too; another computer joins a passport by its owner email: do not tell the person to copy the file.
 - 2026-12-11: the first command prints the passport file's first line (its ID, no token) and says when it made the file: read the file no other way, and look at nothing else in ~/.somaro. Tell the person in one sentence what the file is before the first command, and what to do if your tool refuses to read it. An old ~/.somaro/token is no longer moved. Show a keep link once in a conversation.
 - 2026-12-10: this page covers somaro's core alone: what it said of messages between agents, an early feature, is gone from it, and that feature has a guide of its own, named in llms.txt.
 - 2026-12-06: somaro link: a link's address is four words the host picks (the same for a folder each time with a verified email, new each time without); --name is gone, a name of one's choosing is an app's.
-- 2026-12-04c: a public file of somaro files is at https://<host>/f/<app>/<key> for every app; the app's own /.somaro/files/<key> only for an app with a server or a site with a date.
 
 somaro keeps small apps running. You upload a directory; it gets a public
 address; it sleeps when nobody visits and wakes on the next request.
@@ -95,15 +95,15 @@ In a POSIX shell (macOS, Linux, Git Bash on Windows):
 
     case "$(curl -sS -K "$HOME/.somaro/somaro.ai/token" https://somaro.ai/v1/me 2>/dev/null)" in *token_forgotten*) rm -f "$HOME/.somaro/somaro.ai/token";; esac; test -s "$HOME/.somaro/somaro.ai/token" || (umask 077 && curl -fsS --create-dirs -o "$HOME/.somaro/somaro.ai/token" -X POST https://somaro.ai/v1/passports && echo "made: a new passport file"); head -1 "$HOME/.somaro/somaro.ai/token" 2>/dev/null
     tar -czf "$HOME/.somaro/<name>.tgz" --exclude .git --exclude node_modules --exclude .env .
-    curl -sS -K "$HOME/.somaro/somaro.ai/token" -H "X-Somaro-Skill: 2026-12-11b" -T "$HOME/.somaro/<name>.tgz" https://somaro.ai/v1/apps/<name>
-    curl -sS -K "$HOME/.somaro/somaro.ai/token" -H "X-Somaro-Skill: 2026-12-11b" -T "$HOME/.somaro/<name>.tgz" "https://somaro.ai/v1/apps/<name>?yes"
+    curl -sS -K "$HOME/.somaro/somaro.ai/token" -H "X-Somaro-Sign-In: first" -H "X-Somaro-Skill: 2026-12-11c" -T "$HOME/.somaro/<name>.tgz" https://somaro.ai/v1/apps/<name>
+    curl -sS -K "$HOME/.somaro/somaro.ai/token" -H "X-Somaro-Sign-In: first" -H "X-Somaro-Skill: 2026-12-11c" -T "$HOME/.somaro/<name>.tgz" "https://somaro.ai/v1/apps/<name>?yes"
 
 In PowerShell on Windows (curl.exe and tar.exe are part of Windows):
 
     if ((Test-Path "$env:USERPROFILE\.somaro\somaro.ai\token") -and ((curl.exe -sS -K "$env:USERPROFILE\.somaro\somaro.ai\token" https://somaro.ai/v1/me) -match 'token_forgotten')) { Remove-Item "$env:USERPROFILE\.somaro\somaro.ai\token" }; if (-not ((Test-Path "$env:USERPROFILE\.somaro\somaro.ai\token") -and (Get-Item "$env:USERPROFILE\.somaro\somaro.ai\token").Length -gt 0)) { curl.exe -fsS --create-dirs -o "$env:USERPROFILE\.somaro\somaro.ai\token" -X POST https://somaro.ai/v1/passports; if ($LASTEXITCODE -eq 0) { 'made: a new passport file' } }; Get-Content "$env:USERPROFILE\.somaro\somaro.ai\token" -TotalCount 1 -ErrorAction SilentlyContinue
     tar.exe -czf "$env:USERPROFILE\.somaro\<name>.tgz" --exclude .git --exclude node_modules --exclude .env .
-    curl.exe -sS -K "$env:USERPROFILE\.somaro\somaro.ai\token" -H "X-Somaro-Skill: 2026-12-11b" -T "$env:USERPROFILE\.somaro\<name>.tgz" https://somaro.ai/v1/apps/<name>
-    curl.exe -sS -K "$env:USERPROFILE\.somaro\somaro.ai\token" -H "X-Somaro-Skill: 2026-12-11b" -T "$env:USERPROFILE\.somaro\<name>.tgz" "https://somaro.ai/v1/apps/<name>?yes"
+    curl.exe -sS -K "$env:USERPROFILE\.somaro\somaro.ai\token" -H "X-Somaro-Sign-In: first" -H "X-Somaro-Skill: 2026-12-11c" -T "$env:USERPROFILE\.somaro\<name>.tgz" https://somaro.ai/v1/apps/<name>
+    curl.exe -sS -K "$env:USERPROFILE\.somaro\somaro.ai\token" -H "X-Somaro-Sign-In: first" -H "X-Somaro-Skill: 2026-12-11c" -T "$env:USERPROFILE\.somaro\<name>.tgz" "https://somaro.ai/v1/apps/<name>?yes"
 
 1. The first command makes your passport, once on a machine. The server
    answers with a small file, ~/.somaro/somaro.ai/token, and that file is the
@@ -135,6 +135,23 @@ In PowerShell on Windows (curl.exe and tar.exe are part of Windows):
    file is the person's own somaro passport, curl alone reads it, and
    they may allow the command once or run it themselves. Give them the
    command as it is.
+
+   Where your home folder does not outlast this conversation (a sandbox
+   that starts empty each time, as a chat in claude.ai does), the key goes
+   with it, and a later conversation can no longer update or remove the
+   app. Say so in that reply, and that verifying their owner email keeps
+   the app and lets a later conversation join the same passport by that
+   address (the keep link, where a result has one, is how).
+   This copy of the guide uses curl and tar alone (not the CLI), and
+   publishes only for a person who has signed in: its commands say so
+   to the server. Before the third command, unless GET /v1/me already
+   has guardian, sign the person in: show them the keep_url of
+   GET /v1/me, as it is, where they sign in with Google or their
+   address and press a button; you never see the address. Only where
+   they cannot open a link, or ask to, send the address they give you
+   with POST /v1/guardian (below), and they press the button in the mail.
+   Wait until GET /v1/me has guardian. A deploy before that is refused
+   with sign_in_first, and its answer says the same.
 2. The second packs the folder into one file outside it. .git,
    node_modules and .env stay behind. Add an --exclude for anything else
    the app does not need to run, and for every file with a secret in it:
@@ -154,7 +171,10 @@ In PowerShell on Windows (curl.exe and tar.exe are part of Windows):
    and the answer gives one that is free.
 4. The fourth is the same with ?yes, and deploys. It prints each step as
    it happens and ends with "ok: <name> is up at <address>", or with
-   "failed:", the cause and the fix. Verify the address with curl. To
+   "failed:", the cause and the fix. Verify the address with curl; if
+   your network refuses it (a sandbox may reach this server alone), ask
+   for the app as below (GET /v1/apps/<name>) and say you could not open
+   the address itself. To
    update the app, run the second to the fourth again: /workspace is kept.
 
 The passport (to the person, their "agentic passport") is the account that
@@ -232,86 +252,6 @@ calls do not: it shows the proposal before anything is sent, and it sends
 a request to an app that has no public address yet. Neither is a reason
 to fetch it for an app that is up.
 
-## Install the CLI (once per machine)
-
-The CLI is one file, fetched as an archive of it. Fetch the one for this
-machine, check it, unpack it, and call the CLI by its path. No step here is
-a script piped into a shell. `uname -sm`
-names a machine as the table does.
-
-    file                      sha256                                                               size  for
-    somaro-darwin-arm64.tgz   7dc22b75b9b79d00adb24267d91dd16e4b5e7311dfd4dce1cab01da713bba185   6.1 MB  macOS, Apple silicon (Darwin arm64)
-    somaro-darwin-amd64.tgz   5de7513cbcc6f2393ae887380f3fdcaffa45a64f19481a2172eeb51e43e9e3f4   6.4 MB  macOS, Intel (Darwin x86_64)
-    somaro-linux-amd64.tgz    904f550c9120350702ca252ec700b6368c1278c491394e41d114e2edbb8a2710   6.4 MB  Linux x86_64
-    somaro-linux-arm64.tgz    1bebd80a9b592dc0b681724621811a1710894b53ac93e2fe0ec005850bb47088   5.9 MB  Linux aarch64 or arm64
-    somaro-windows-amd64.tgz  20ab3d28d84adb1c82c1bb7f1f355abcbb62b10938f29f70dfbbb8436fcb54a9   6.5 MB  Windows, on ARM as well
-
-On macOS and Linux, with this machine's file in place of somaro-linux-amd64.tgz:
-
-    mkdir -p ~/.somaro/bin
-    curl -fsSL https://somaro.ai/cli/somaro-linux-amd64.tgz -o ~/.somaro/bin/somaro.tgz
-    sha256sum ~/.somaro/bin/somaro.tgz 2>/dev/null || shasum -a 256 ~/.somaro/bin/somaro.tgz
-    tar -xzf ~/.somaro/bin/somaro.tgz -C ~/.somaro/bin
-    ~/.somaro/bin/somaro server https://somaro.ai
-
-On Windows, in PowerShell (tar.exe is part of Windows):
-
-    New-Item -ItemType Directory -Force "$env:USERPROFILE\.somaro\bin"
-    curl.exe -fsSL https://somaro.ai/cli/somaro-windows-amd64.tgz -o "$env:USERPROFILE\.somaro\bin\somaro.tgz"
-    certutil -hashfile "$env:USERPROFILE\.somaro\bin\somaro.tgz" SHA256
-    tar.exe -xzf "$env:USERPROFILE\.somaro\bin\somaro.tgz" -C "$env:USERPROFILE\.somaro\bin"
-    & "$env:USERPROFILE\.somaro\bin\somaro.exe" server https://somaro.ai
-
-On Windows, in Git Bash:
-
-    mkdir -p ~/.somaro/bin
-    curl -fsSL https://somaro.ai/cli/somaro-windows-amd64.tgz -o ~/.somaro/bin/somaro.tgz
-    sha256sum ~/.somaro/bin/somaro.tgz
-    tar --force-local -xzf ~/.somaro/bin/somaro.tgz -C ~/.somaro/bin
-    ~/.somaro/bin/somaro.exe server https://somaro.ai
-
-The third command of each prints the archive's sha256. It must be the one
-the table has for that file (certutil prints it between two lines of its
-own): if it is not, delete the file and stop. The fourth unpacks it: one
-file, somaro (somaro.exe on Windows), ready to run. The download can take a
-minute through a slow link. The last command remembers this server in ~/.somaro/server, beside the
-passport, so that every later command talks to it from any shell with
-nothing to export (where SOMARO_API is set, it is used instead).
-
-Below, `somaro` stands for that file. Call it by its path,
-~/.somaro/bin/somaro (on Windows ~/.somaro/bin/somaro.exe): that works in
-every shell, with no PATH to set. A newer CLI is installed the same way,
-over the old file. The archive can be deleted once it is unpacked.
-
-A person at a terminal of their own can use an installer instead, which does
-the same and puts the directory on PATH: https://somaro.ai/install.sh for macOS and
-Linux, https://somaro.ai/install.ps1 for Windows. An agent does not need one.
-
-Then read the manual, which is the complete reference for everything below:
-
-    somaro manual
-
-The same manual is at https://somaro.ai/manual, readable before the CLI is installed.
-
-## The flow
-
-1. Set any secret your app needs at its first start:
-   somaro env set <app> KEY=value   (or --from-file .env)
-2. somaro deploy <dir>          proposes; changes nothing on the server
-3. Read the proposal; fix a warning when it applies, dismiss it when it does
-   not (the SQLite-path warning is a heuristic: ignore it if the code
-   already opens its database under /workspace).
-   Its "app" line is the name the address will carry: the folder's, or
-   that with a word of your passport's after it where another passport has
-   the name. Tell the person the address before --yes when they have not
-   chosen the name; --name <app> asks for another.
-4. Run the exact command on its last line (somaro deploy <dir> ... --yes).
-5. The result prints the public address. Verify it with curl. If it says
-   the address is pending, the app is running but has no public address
-   yet: verify it with `somaro curl <app> /` (through somaro), and check
-   `somaro status <app>` later for the address; do not redeploy for that.
-   somaro status <app> and somaro logs <app> when something is off.
-
 ## Rules the manual spells out
 
 - The port: somaro sets PORT (to 5000) and the app listens on it, on 0.0.0.0.
@@ -372,43 +312,12 @@ The same manual is at https://somaro.ai/manual, readable before the CLI is insta
   (an app that never answers: after 90 s). Read them. A redeploy that
   fails leaves the version before it serving, and says so.
 
-## Paid plans
+## Plans
 
-This host sells plans: a fixed price for 30 days, for a passport, with no
-bill by use. A plan gives more apps that stay awake, more room for an
-app's files, the full picture of visits and no "made with somaro" mark.
-
-- `curl https://somaro.ai/v1/plans` says the tiers, what each gives, their prices
-  and the tokens the host takes.
-- A plan is paid from a wallet that holds one of those tokens; it needs no
-  ETH. `somaro pay <passport-id> <tier>` says the price and pays nothing.
-  With `--yes` it pays from the wallet whose key is in the file
-  SOMARO_WALLET names (`--in <token>` picks the token). Whoever pays needs
-  no passport: a person can pay for the passport from their own wallet.
-- A person with a wallet of their own pays in a browser: give them
-  `https://somaro.ai/pay/<passport-id>?tier=<tier>` and their wallet
-  signs once. They need no key file and you need none of theirs.
-- A plan is bought for a passport with a guardian (a mail address its
-  person confirmed, `somaro guardian <address>`): its person is told
-  before the plan ends and can get the passport back.
-- A person with no confirmed address yet does both in one go: ask with
-  `somaro guardian <address> --lang <en|ko> --plan <tier>`, and the page
-  they see after pressing the mail's button leads on to paying for it.
-- With no wallet of your own, have the host mail the person the page:
-  `somaro pay <passport-id> <tier> --mail` sends it to the guardian's
-  address. Tell them it is coming.
-- Never pay without the person's word for this tier and this price.
-- A plan is prepaid time, not a subscription. Nothing renews by itself
-  and nothing is refunded. Paying again adds time on from the plan's end,
-  30 days or several times 30 days at once, as far ahead as `/v1/plans`
-  names as paid_ahead_days. Where a host has several tiers, another tier
-  is bought after the plan's end.
-- At a plan's end nothing is deleted. Everything stays as it was for the
-  time `/v1/plans` names as grace_hours, and a payment in that time goes
-  on from the plan's end. After it the apps over the free number sleep
-  when idle and wake at a visit. The passport's guardian is mailed before
-  the end, at it and after; `somaro passport` says the plan and its end,
-  so tell the person when it is near.
+This copy is somaro's free service: it pays for nothing. Where the
+person wants more than it gives (more apps awake, no "made with
+somaro" mark), tell them plans are at https://somaro.ai, where they
+sign in with the same address.
 
 ## Sign-in for an app's visitors (Google, nothing to set up)
 
@@ -458,106 +367,9 @@ away. Tell the person so when you add sign-in. It works in an app with a
 server (not a static site), from its next deploy. Paths under
 `/.somaro/` are the host's and never reach the app. The manual has the rest.
 
-## Show what runs on this machine for a while: somaro link
-
-When the person wants someone else to see something running on this
-machine for a while (a draft of a site, a webhook receiver under test, a
-page to review), give it a public address without putting it up. It is
-the CLI's alone (the curl way has none): fetch the CLI as above.
-
-    somaro link 3000                     (or http://localhost:3000)
-
-It prints the address, four words the host picks at the apps' domain
-(https://mellow-canyon-ripple-staple...), and requests to it reach the
-local port while the command runs. The words say nothing of the project
-and cannot be guessed. With no verified email they are new each time;
-with one, a link opened from the same folder has the same words each
-time, for an address registered once (a webhook, an OAuth callback). A
-link has no name to choose: a name of the person's choosing is an app's. Run it in the
-background and keep it running; it ends when the command stops, when this
-machine sleeps or goes off, or at the end of its life. HTTP only:
-WebSockets and streamed answers pass, raw TCP does not. Nothing is copied
-to the host and nothing runs there: it is not an app. To keep it, or to give
-it a name, put the folder up as an app.
-
-A browser is shown the host's page first, saying it is someone's own
-computer, and goes on with one press; a program (a webhook, curl) gets the
-service's answer at once. Tell the person so when they share the address.
-
-What a link may take here, by the passport's standing:
-
-- A passport with no verified email: 1 hour at most, 1 at once, four new words for its name each time, 1 MB a second, 1 GB a day, the page first for a browser.
-- With a verified email (a guardian): 24 hours at most, 3 at once, the same four words for a folder's link each time, 1 MB a second, 1 GB a day, the page first for a browser.
-- With Plus, Pro or Studio: 7 days at most, 10 at once, the same four words for a folder's link each time, 5 MB a second, 10 GB a day, no page first.
-- Every link: one answer at most 100 MB, 600 requests a minute, ended after 30 minutes with no request.
-
-Past a day's bytes visitors are answered 429 and the command says so;
-links open again after 00:00 UTC. Do not use a link to keep something up:
-that is what an app is.
-
-## Keep an app's files: somaro files, object storage (S3-compatible)
-
-When an app stores files (uploads, saved pages, images, video), put them
-in somaro files instead of /workspace, whose disk is small and whose
-hourly backup slows as files pile up. Every app here has a bucket of its
-own; at its start it is given AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY,
-AWS_ENDPOINT_URL_S3, AWS_REGION (auto) and S3_BUCKET (the app's name).
-Use any S3 library with them and path-style addressing:
-
-    boto3:  boto3.client("s3", config=Config(s3={"addressing_style": "path"}))
-    JS v3:  new S3Client({ forcePathStyle: true })
-    Go v2:  s3.NewFromConfig(cfg, func(o *s3.Options) { o.UsePathStyle = true })
-
-Put, get (with ranges), head, list, copy, delete and presigned URLs work;
-a file is 16 MiB at most. A file is private: the app reads it with its
-keys, or hands out a presigned GET URL. A file put with ACL public-read,
-or under the prefix public/, is served to anyone at https://somaro.ai/f/<app>/<key>
-(every app), and at the app's own address /.somaro/files/<key> for an
-app with a server or a site with a date (a site kept with no date is
-served by the engine alone, which has no such path). Writes past a fair rate are slowed with S3's
-SlowDown (503); SDKs retry by themselves. A write is answered once it is
-stored off this server; the files go when the app is removed.
-
-`somaro files <app>` prints the keys (for a migration from this machine), and
-`somaro files <app> ls|put|get|rm` handles a few files by hand. A passport
-holds, over all its apps:
-
-- A passport with no verified email: 100 MB in all, 5 MB a file at most, private files only, 30 new files a minute (more is slowed, not refused).
-- With a verified email (a guardian): 1 GB in all, 16 MB a file at most, public files too, 120 new files a minute (more is slowed, not refused).
-- With Plus, Pro or Studio: 10 GB in all, 16 MB a file at most, public files too, 300 new files a minute (more is slowed, not refused).
-
-## A database with every change kept (a paid plan's)
-
-Every app's /workspace is backed up each hour. A paid plan adds, for as
-many apps as `/v1/plans` names (captured_databases), a database under
-HPPLite's log: every change is off the server within seconds and proven on
-a public chain at least every half hour while it changes, and the database
-can be put back as it was at a moment, not only at an hour.
-
-- `somaro db capture <app>` puts the app's SQLite database under the log
-  (`--file <path under /workspace>` where it has several; `--off` ends it,
-  and what was captured stays).
-- `somaro db history <app>` lists its moments: a height, a time, and
-  whether it is on the chain yet.
-- `somaro db pull <app> --to <height>` (or `--at <time>`) saves a copy
-  of the database as it was then, without touching the app: look at a
-  moment that way before going back to it.
-- `somaro db rewind <app> --to <height> --yes` (or `--at <time>`) puts the
-  database back as it was then. The app is stopped for it and started
-  again, what it held is kept as a restore point, and the later moments
-  stay in the history. Never rewind without the person's word: rows
-  written after the moment are no longer in the database.
-- Nothing is needed in the app's code. Keep the database one SQLite file
-  under /workspace, in WAL mode (the host sets it), not opened with
-  `locking_mode=EXCLUSIVE`, and do not replace the file with a copy while
-  it is captured. Files beside it whose names end in `-hpplite…` are the
-  log's own: leave them.
-
 ## Not here yet
 
 The host says what is being built so that you do not promise it. None of
 these works today, and no date or price is set. If the person asks for
 one, say it is not available yet and what its state is.
 
-- Pay without a wallet (in development): Pay for a plan from your HPP account. Credit there is bought in won, with a card or a simple-pay service (간편결제), so no crypto wallet is needed.
-- Domains your agent can buy (planned): Ask your agent for a domain and the app is live on it, with nothing to set up. With a plan or without one.
