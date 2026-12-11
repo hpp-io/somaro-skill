@@ -74,7 +74,16 @@ jobs:
                   sys.exit("sync: " + why + " was not found")
               j = text.find("\n## ", i + 1)
               return text[:i] + (text[j + 1:] if j >= 0 else "")
+          i = text.find("## Paid plans\n")
+          if i < 0:
+              sys.exit("sync: the paid plans section was not found")
           text = cut(text, "## Paid plans\n", "the paid plans section")
+          text = text[:i] + (
+              "## Plans\n\n"
+              "This copy is somaro's free service: it pays for nothing. Where the\n"
+              "person wants more than it gives (more apps awake, no \"made with\n"
+              "somaro\" mark), tell them plans are at https://somaro.ai, where they\n"
+              "sign in with the same address.\n\n") + text[i:]
           text = cut(text, "## A database with every change kept", "the captured database section")
           # the CLI publishes with no header: this copy deploys by curl alone
           text = cut(text, "## Install the CLI", "the CLI's install section")
@@ -92,13 +101,14 @@ jobs:
               "   This copy of the guide uses curl and tar alone (not the CLI), and\n"
               "   publishes only for a person who has signed in: its commands say so\n"
               "   to the server. Before the third command, unless GET /v1/me already\n"
-              "   has guardian, sign the person in: ask\n"
-              "   for their email address and send it with POST /v1/guardian (below),\n"
-              "   and they press the button in the mail; or show them the keep_url\n"
-              "   of GET /v1/me, where they sign in with Google or their address.\n"
+              "   has guardian, sign the person in: show them the keep_url of\n"
+              "   GET /v1/me, as it is, where they sign in with Google or their\n"
+              "   address and press a button; you never see the address. Only where\n"
+              "   they cannot open a link, or ask to, send the address they give you\n"
+              "   with POST /v1/guardian (below), and they press the button in the mail.\n"
               "   Wait until GET /v1/me has guardian. A deploy before that is refused\n"
               "   with sign_in_first, and its answer says the same.\n" + step2))
-          for gone in ("somaro pay", "SOMARO_WALLET", "/pay/"):
+          for gone in ("somaro pay", "SOMARO_WALLET", "/pay/", "crypto", "wallet"):
               if gone in text:
                   sys.exit("sync: paying is left in the copy: " + gone)
 
