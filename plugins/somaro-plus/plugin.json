@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "somaro-plus",
-  "version": "0.1.1",
-  "description": "The whole somaro guide: publish a website or small web app with no sign-up, by curl or the somaro CLI.",
+  "version": "0.1.2",
+  "description": "The full somaro guide for your agent. Publish a website or small web app with no sign-up, by curl or the somaro CLI. Share what runs on your machine, store files, add Google sign-in for visitors, and see plans. Confirm an email address to keep an app past its first day.",
   "author": {
     "name": "somaro team",
     "email": "hello@somaro.ai",
