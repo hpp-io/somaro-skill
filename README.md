@@ -49,7 +49,7 @@ Your agent talks to `somaro.ai` and to your app's own address, or to the testnet
 
 ## How this copy is kept
 
-`skills/somaro/SKILL.md` is made from [somaro.ai/skill.md](https://somaro.ai/skill.md) once a day by `scripts/sync.py` and a scheduled workflow. The only change is the opening paragraph: the served guide asks an agent to read it again from somaro.ai, and this copy asks the person to update the skill instead.
+`skills/somaro/SKILL.md` is made from [somaro.ai/skill.md](https://somaro.ai/skill.md) once a day by `.github/scripts/sync.py` and a scheduled workflow. The only change is the opening paragraph: the served guide asks an agent to read it again from somaro.ai, and this copy asks the person to update the skill instead. Each change raises the plugin's version in `plugin.json` and `.claude-plugin/plugin.json`, so an update command or a store picks it up.
 
 ## Links
 

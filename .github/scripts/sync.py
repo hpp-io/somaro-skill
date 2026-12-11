@@ -7,7 +7,10 @@ ones that send the person to update the skill. Everything else is copied as
 it is. If the guide's wording moved and a pattern no longer matches, this
 fails and nothing is written, so a copy is never half changed.
 
-    python3 scripts/sync.py [source file or URL]
+    python3 .github/scripts/sync.py [source file or URL]
+
+When SKILL.md changes, the patch version of every manifest goes up in the
+same commit: the stores take a new version only when it is raised.
 """
 import pathlib
 import re
@@ -15,7 +18,9 @@ import sys
 import urllib.request
 
 SRC = sys.argv[1] if len(sys.argv) > 1 else "https://somaro.ai/skill.md"
-OUT = pathlib.Path(__file__).resolve().parent.parent / "skills" / "somaro" / "SKILL.md"
+ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
+OUT = ROOT / "skills" / "somaro" / "SKILL.md"
+MANIFESTS = [ROOT / "plugin.json", ROOT / ".claude-plugin" / "plugin.json"]
 
 if SRC.startswith("https://"):
     req = urllib.request.Request(SRC, headers={"User-Agent": "somaro-skill-sync", "Accept": "text/markdown"})
@@ -55,5 +60,19 @@ old = OUT.read_text(encoding="utf-8") if OUT.exists() else ""
 if old != text:
     OUT.write_text(text, encoding="utf-8")
     print("SKILL.md: version", m["v"], "written")
+    ver = re.compile(r'("version":\s*")(\d+)\.(\d+)\.(\d+)(")')
+    seen = set()
+    for f in MANIFESTS:
+        if not f.exists():
+            continue
+        body = f.read_text(encoding="utf-8")
+        if len(ver.findall(body)) != 1:
+            sys.exit("sync: " + str(f) + " has no one version to raise")
+        body = ver.sub(lambda v: v[1] + v[2] + "." + v[3] + "." + str(int(v[4]) + 1) + v[5], body)
+        f.write_text(body, encoding="utf-8")
+        seen.add(ver.search(body).group(0))
+        print(f.relative_to(ROOT), "raised to", ver.search(body).group(0))
+    if len(seen) > 1:
+        sys.exit("sync: the manifests' versions differ")
 else:
     print("SKILL.md: version", m["v"], "unchanged")

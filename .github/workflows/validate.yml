@@ -1,0 +1,21 @@
+name: validate the plugin
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npx -y @anthropic-ai/claude-code plugin validate --strict .
+      - name: manifests agree
+        run: |
+          a=$(python3 -c 'import json;print(json.load(open("plugin.json"))["version"])')
+          b=$(python3 -c 'import json;print(json.load(open(".claude-plugin/plugin.json"))["version"])')
+          test "$a" = "$b" || { echo "versions differ: $a $b"; exit 1; }
