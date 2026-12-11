@@ -11,7 +11,10 @@ When a proposal's answer has a line "guide", this copy is older than the
 server: tell the person, and that updating the skill brings the new one.
 In a project's notes (CLAUDE.md, AGENTS.md, a README) write the app's own
 facts (its name, its address, its date), and none of this page's commands
-or text: a copy goes stale. What changed lately:
+or text: a copy goes stale. This copy works by curl alone, with no
+somaro CLI: where it names a `somaro` command, use the API call it
+gives beside it (GET /v1/apps/<name> for an app's state and address).
+What changed lately:
 
 - 2026-12-11c: where the home folder does not outlast the conversation (a chat in claude.ai), say that the key goes with it and that verifying the owner email keeps the app and lets a later conversation join the passport; if the network refuses the app's address, check it with GET /v1/apps/<name> and say so.
 - 2026-12-11b: tell the person what the passport file is in your reply after the first deploy, not before the first command; do not list ~/.somaro; say you made a passport only when the first command printed "made: a new passport file"; a result's line asking you to show a keep link means once in a conversation too; another computer joins a passport by its owner email: do not tell the person to copy the file.

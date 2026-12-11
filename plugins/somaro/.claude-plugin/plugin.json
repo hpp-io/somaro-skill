@@ -1,7 +1,7 @@
 {
   "name": "somaro",
   "displayName": "somaro free",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "icon": ".claude-plugin/icon.png",
   "description": "Publish a website or small web app from your agent. Sign in once with Google or your email, and your agent deploys it to an address like name.somaro.dev. No card needed. Apps sleep when no one is using them.",
   "author": { "name": "somaro team", "email": "hello@somaro.ai", "url": "https://somaro.ai" },
