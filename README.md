@@ -4,14 +4,13 @@
 
 An agent skill that puts a small web app on the internet with [somaro](https://somaro.ai/?utm_source=github). Your coding agent (Claude Code, Codex and others that read agent skills) uploads the app's folder and gives you back an address anyone can open, like `https://guestbook.somaro.dev`.
 
-- **No sign-up.** A small key file your agent keeps is your passport. There is no password.
-- **No card.** Putting an app up costs nothing, and you add no card to start.
+- **One sign-in, no card.** Sign in once with Google or your email before the first deploy. That login is what keeps your apps; there is no password to make.
 - **Static sites and apps with a server.** HTML, CSS and images, or Node, Python, Go or a Dockerfile.
 - **Your data stays.** An app with a server keeps what it writes under `/workspace`, SQLite included, across updates and sleep. It is backed up off the server every hour.
 - **Visitor sign-in.** Visitors can sign in with Google, with nothing for you to register.
 - **Sleep and wake.** An app with no visitors sleeps, and wakes on the next visit.
 
-An app is kept for 24 hours from its first deploy. To keep it, give your agent an email address and press the button in the mail you get. From then on your apps have no date.
+Because you sign in before the first deploy, your apps have no date: they stay until you or your agent removes them.
 
 ## Install
 
@@ -40,8 +39,7 @@ The skill is instructions only. It holds no scripts and no programs. Following i
 - **Runs** `curl` and `tar`, which macOS, Linux and Windows already have.
 - **Sends** one archive of the app's folder to `https://somaro.ai`. `.git`, `node_modules` and `.env` are left out, and the server refuses an archive that holds a file named like a secret (`.env.local`, `*.pem`, `*.key`). The archive is sent for a proposal first; nothing is deployed until your agent confirms it.
 - **Writes** a key file under `~/.somaro/` in your home folder. That file is your passport: the only key to your apps.
-- **May fetch** the somaro CLI from `https://somaro.ai/cli/`, only when a task needs it. The skill lists each file's sha256 and has the agent check it before running it.
-- **Sends** your email address to somaro only if you give one to keep your apps.
+- **Sends** your email address to somaro when you sign in by giving it to your agent. With the sign-in link instead, your agent never sees it.
 
 Your agent talks to `somaro.ai` and to your app's own address, or to the testnet `dev.somaro.ai` if you ask for it. The button in the verification mail opens in your browser, not in your agent.
 
@@ -66,14 +64,13 @@ somaro is run by Blocko Inc. and the HPP team.
 
 Claude Code나 Codex로 만든 작은 웹앱을 [somaro](https://somaro.ai/?lang=ko&utm_source=github)에 올려 주는 에이전트 스킬이에요. 에이전트가 앱 폴더를 올리고, `https://guestbook.somaro.dev`처럼 누구나 열 수 있는 주소를 알려 드려요.
 
-- **가입 없음.** 에이전트가 관리하는 작은 키 파일이 내 패스포트예요. 비밀번호도 없어요.
-- **카드 없음.** 앱을 올리는 데 돈이 들지 않고, 시작할 때 카드를 등록하지 않아도 돼요.
+- **로그인 한 번, 카드 없음.** 처음 올리기 전에 Google이나 이메일로 한 번 로그인합니다. 이 로그인이 있어야 올린 앱을 계속 둘 수 있고, 새로 만들 비밀번호는 없습니다.
 - **파일만 있는 사이트와 서버가 있는 앱.** HTML, CSS, 이미지, 또는 Node, Python, Go, Dockerfile을 올릴 수 있어요.
 - **데이터가 남아요.** 서버가 있는 앱이 `/workspace`에 저장한 것은 SQLite까지 그대로 남고, 한 시간마다 서버 밖에 백업돼요.
 - **방문자 로그인.** 따로 등록할 것 없이 방문자가 Google로 로그인할 수 있어요.
 - **절전과 다시 시작.** 방문이 없는 앱은 쉬고 있다가, 누가 주소를 열면 다시 시작해요.
 
-앱은 처음 올린 때부터 24시간 동안 유지돼요. 계속 두려면 에이전트에게 이메일 주소를 알려 주고, 받은 메일의 버튼을 눌러 주세요. 그때부터 내 앱에는 기한이 없어요.
+처음 올리기 전에 로그인하니, 올린 앱에는 기한이 없어요. 내가 또는 에이전트가 지울 때까지 남아요.
 
 ### 설치
 
@@ -102,8 +99,7 @@ Codex CLI에서는 이렇게 해요.
 - `curl`과 `tar`를 **실행해요**. macOS, Linux, Windows에 이미 있는 도구예요.
 - 앱 폴더를 묶은 파일 하나를 `https://somaro.ai`로 **보내요**. `.git`, `node_modules`, `.env`는 빼고 보내요. 묶은 파일은 먼저 제안을 받으려고 전송되고, 에이전트가 확인하기 전에는 앱이 올라가지 않아요.
 - 홈 폴더의 `~/.somaro/` 아래에 키 파일을 **만들어요**. 이 파일이 내 패스포트이고, 내 앱을 여는 하나뿐인 열쇠예요.
-- 필요할 때만 `https://somaro.ai/cli/`에서 somaro CLI를 **받아요**. 실행하기 전에 sha256을 확인해요.
-- 앱을 계속 두려고 이메일 주소를 알려 준 경우에만 그 주소를 somaro에 **보내요**.
+- 에이전트에게 이메일 주소를 알려 주고 로그인하면 그 주소를 somaro에 **보내요**. 로그인 링크로 하면 에이전트는 주소를 보지 않아요.
 
 에이전트는 `somaro.ai`와 내 앱의 주소와 통신해요. 테스트넷을 쓰겠다고 하면 `dev.somaro.ai`와도 통신해요. 인증 메일의 버튼은 에이전트가 아니라 내 브라우저에서 열려요.
 
