@@ -3,6 +3,6 @@
   "description": "The somaro skill: your coding agent puts a small web app up at a public address.",
   "owner": { "name": "somaro team", "email": "hello@somaro.ai" },
   "plugins": [
-    { "name": "somaro", "source": "./", "description": "Put a small web app up on somaro so it keeps running at a public address. No sign-up and no card." }
+    { "name": "somaro", "source": "./plugins/somaro", "description": "Put a small web app up on somaro so it keeps running at a public address. No sign-up and no card." }
   ]
 }
