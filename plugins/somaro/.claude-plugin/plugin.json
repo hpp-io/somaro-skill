@@ -1,11 +1,14 @@
 {
   "name": "somaro",
+  "displayName": "somaro",
   "version": "0.1.1",
   "icon": ".claude-plugin/icon.png",
-  "description": "Put a small web app up on somaro so it keeps running at a public address. No sign-up and no card.",
+  "description": "Put a page or small web app online from your agent. It uploads the folder and you get an address like name.somaro.dev. No sign-up and no card.",
   "author": { "name": "somaro team", "email": "hello@somaro.ai", "url": "https://somaro.ai" },
   "homepage": "https://somaro.ai",
   "repository": "https://github.com/hpp-io/somaro-skill",
+  "documentationUrl": "https://guides.somaro.ai",
+  "supportUrl": "https://github.com/hpp-io/somaro-skill/issues",
   "license": "MIT",
-  "keywords": ["deploy", "hosting", "web-app", "sqlite", "static-site"]
+  "keywords": ["deploy", "publish", "website", "hosting", "web-app", "static-site", "put-online", "sqlite"]
 }
