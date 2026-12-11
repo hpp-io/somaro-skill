@@ -19,3 +19,11 @@ jobs:
           a=$(python3 -c 'import json;print(json.load(open("plugins/somaro/plugin.json"))["version"])')
           b=$(python3 -c 'import json;print(json.load(open("plugins/somaro/.claude-plugin/plugin.json"))["version"])')
           test "$a" = "$b" || { echo "versions differ: $a $b"; exit 1; }
+      - name: workflows parse
+        run: ruby -ryaml -e 'Dir[".github/workflows/*.yml"].each { |f| YAML.load_file(f) }'
+      - name: the sync runs (a dry run on this checkout)
+        run: |
+          awk 'f&&/^      - /{exit} f{sub(/^          /,""); print} /run: \|/&&!f{f=1}' .github/workflows/sync.yml > "$RUNNER_TEMP/sync.sh"
+          bash "$RUNNER_TEMP/sync.sh"
+      - name: the plus plugin validates
+        run: npx -y @anthropic-ai/claude-code plugin validate --strict plugins/somaro-plus
