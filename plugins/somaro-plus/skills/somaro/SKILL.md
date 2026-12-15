@@ -250,11 +250,11 @@ a script piped into a shell. `uname -sm`
 names a machine as the table does.
 
     file                      sha256                                                               size  for
-    somaro-darwin-arm64.tgz   954b58f60ece15fffb65c5920f1a1c14d1e89b48fda2cebb89b022a7bd643013   6.1 MB  macOS, Apple silicon (Darwin arm64)
-    somaro-darwin-amd64.tgz   7b029dfd602e58054cac0705aaa8847e3f923c14fbe26967d8881045090defc1   6.4 MB  macOS, Intel (Darwin x86_64)
-    somaro-linux-amd64.tgz    447e45d61637d0f696687bbc15a8283a10c6816238d7de3ba48ed622d9bbbd0c   6.4 MB  Linux x86_64
-    somaro-linux-arm64.tgz    605a7e24ec218d9955cc348761b68ff99524ec2a04e1eb08aa5a15a11aabceb7   5.9 MB  Linux aarch64 or arm64
-    somaro-windows-amd64.tgz  44bc5114390f49b0d1a0a08c0a23009c638312b0e571bbee9cd55ba71e7344e6   6.5 MB  Windows, on ARM as well
+    somaro-darwin-arm64.tgz   4e377b3b6d874fde6f57e060c53df2c06b03146acbc4cf09d6ff679cac5ff23d   6.1 MB  macOS, Apple silicon (Darwin arm64)
+    somaro-darwin-amd64.tgz   d97c4764146caf47384bab1f36f823201754513a4ebce550e0535e8532ffdfad   6.4 MB  macOS, Intel (Darwin x86_64)
+    somaro-linux-amd64.tgz    d082c025267837f2f1635d5c5e89b624bb440deec8796fb65e29bc6f5303f3c4   6.4 MB  Linux x86_64
+    somaro-linux-arm64.tgz    facfc9e2a8c1eb3d39e3f402fb68cefea1662a6d8224668f117b340216e062c9   5.9 MB  Linux aarch64 or arm64
+    somaro-windows-amd64.tgz  e9ef76ad6bfefe3307da7af7dc1c9533c0c4c0c7d50473642d1934ffd83c3e76   6.5 MB  Windows, on ARM as well
 
 On macOS and Linux, with this machine's file in place of somaro-linux-amd64.tgz:
 
